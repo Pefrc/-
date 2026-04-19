@@ -1,0 +1,188 @@
+import turtle
+
+screen = turtle.Screen()
+screen.setup(width=800, height=600)
+screen.bgcolor("#87CEEB")
+screen.title("Символ агропромышленности")
+screen.tracer(0)
+
+t = turtle.Turtle()
+t.speed(0)
+
+def draw_rect(x, y, width, height, color):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.fillcolor(color)
+    t.begin_fill()
+    for _ in range(2):
+        t.forward(width)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    t.end_fill()
+
+def draw_circle(x, y, radius, color):
+    t.penup()
+    t.goto(x, y - radius)
+    t.pendown()
+    t.fillcolor(color)
+    t.begin_fill()
+    t.circle(radius)
+    t.end_fill()
+
+def draw_blade_of_grass(x, y, height, angle):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.pencolor("#228B22")
+    t.pensize(3)
+    t.setheading(angle)
+    t.forward(height)
+    t.right(25)
+    t.forward(height * 0.5)
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.setheading(angle - 10)
+    t.forward(height * 0.7)
+
+def draw_grass_clump(x, y):
+    for i in range(4):
+        height = 18 + (i * 6)
+        angle = 50 + (i * 20)
+        draw_blade_of_grass(x + (i * 6) - 12, y, height, angle)
+
+def draw_spikelet(x, y, size):
+    t.penup()
+    t.goto(x, y)
+    t.setheading(90)
+    t.pendown()
+    t.pencolor("#8B7355")
+    t.pensize(4)
+    t.forward(size * 1.5)
+    t.pencolor("#DAA520")
+    t.fillcolor("#FFD700")
+    stem_end_y = y + (size * 1.5)
+    for i in range(7):
+        t.penup()
+        t.goto(x, stem_end_y - (i * 10))
+        t.pendown()
+        t.begin_fill()
+        t.setheading(55 if i % 2 == 0 else 125)
+        t.forward(12)
+        t.right(90)
+        t.forward(6)
+        t.right(90)
+        t.forward(12)
+        t.right(90)
+        t.forward(6)
+        t.end_fill()
+        t.penup()
+        t.goto(x, stem_end_y - (i * 10))
+        t.pendown()
+        t.begin_fill()
+        t.setheading(-55 if i % 2 == 0 else -125)
+        t.forward(12)
+        t.right(90)
+        t.forward(6)
+        t.right(90)
+        t.forward(12)
+        t.right(90)
+        t.forward(6)
+        t.end_fill()
+    t.pencolor("#DAA520")
+    t.pensize(1)
+    t.penup()
+    t.goto(x, stem_end_y)
+    t.pendown()
+    t.setheading(70)
+    t.forward(15)
+    t.penup()
+    t.goto(x, stem_end_y)
+    t.pendown()
+    t.setheading(110)
+    t.forward(15)
+
+def draw_sun(x, y, radius):
+    draw_circle(x, y, radius, "#FFD700")
+    t.pensize(3)
+    t.pencolor("#FFA500")
+    for angle in range(0, 360, 30):
+        t.penup()
+        t.goto(x, y)
+        t.setheading(angle)
+        t.forward(radius + 5)
+        t.pendown()
+        t.forward(radius * 0.35)
+        t.penup()
+        t.backward(radius * 1.35)
+
+def draw_cloud(x, y):
+    t.pencolor("white")
+    t.fillcolor("white")
+    draw_circle(x, y, 30, "white")
+    draw_circle(x + 30, y + 10, 25, "white")
+    draw_circle(x - 30, y + 10, 25, "white")
+    draw_circle(x + 15, y - 5, 22, "white")
+    draw_circle(x - 15, y - 5, 22, "white")
+
+def draw_flower(x, y):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+    t.fillcolor("#FF6347")
+    t.begin_fill()
+    for _ in range(6):
+        t.forward(7)
+        t.backward(7)
+        t.right(60)
+    t.end_fill()
+    draw_circle(x, y, 4, "#FFD700")
+
+draw_rect(-400, -120, 800, 270, "#32CD32")   # поле
+draw_sun(-250, 200, 55)
+draw_cloud(-120, 180)
+draw_cloud(140, 160)
+draw_cloud(30, 210)
+
+t.pencolor("#228B22")
+t.pensize(2)
+for x in range(-350, 400, 60):
+    t.penup()
+    t.goto(x, -120)
+    t.pendown()
+    t.forward(200)
+
+for x in range(-380, 380, 45):
+    draw_grass_clump(x, -120)
+
+for x in range(-400, 400, 25):
+    t.penup()
+    t.goto(x, -120)
+    t.pendown()
+    for i in range(3):
+        height = 20 + (i * 8)
+        angle = 60 + (i * 15)
+        draw_blade_of_grass(x + (i * 8) - 8, -120, height, angle)
+
+draw_spikelet(-180, -120, 85)
+draw_spikelet(-80, -120, 90)
+draw_spikelet(20, -120, 88)
+draw_spikelet(120, -120, 82)
+draw_spikelet(200, -120, 80)
+draw_spikelet(-20, -120, 95)
+
+flower_positions = [(-320, -120), (-250, -120), (-140, -120), (-40, -120), 
+                    (60, -120), (160, -120), (260, -120), (340, -120)]
+for fx, fy in flower_positions:
+    draw_flower(fx, fy)
+
+t.penup()
+t.goto(0, -250)
+t.pencolor("#2F4F2F")
+t.write("Агропромышленность", align="center", font=("Arial", 20, "bold"))
+
+screen.update()
+t.hideturtle()
+screen.mainloop()
